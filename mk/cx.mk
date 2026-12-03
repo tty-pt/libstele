@@ -2,6 +2,7 @@
 CX ?= cx
 
 .SUFFIXES: .cx .cx.c .cx.h
+.c:
 
 .cx.cx.c:
 	${CX} $< -o $@

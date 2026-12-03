@@ -40,7 +40,7 @@ install-services:
 		install -d "${DESTDIR}${PREFIX}/share/examples/rc.d"; \
 		sed "s|@PREFIX@|${PREFIX}|g" "services/rc.d/$$rc" > "${DESTDIR}${PREFIX}/share/examples/rc.d/$$rc"; \
 		chmod 755 "${DESTDIR}${PREFIX}/share/examples/rc.d/$$rc"; \
-		if [ -z "${DESTDIR}" ] && [ -w /etc/rc.d ]; then \
+		if [ -z "${DESTDIR}" ] && [ -w /etc/rc.d ] && [ ! -f "/etc/rc.d/$$rc" ]; then \
 			install -m 755 "${DESTDIR}${PREFIX}/share/examples/rc.d/$$rc" "/etc/rc.d/$$rc"; \
 		fi; \
 	elif [ "${uname}" = "Darwin" ]; then \
