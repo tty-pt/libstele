@@ -1,0 +1,56 @@
+{
+  "name": "@tty-pt/stele",
+  "version": "1.10.0",
+  "type": "module",
+  "description": "Universal Node.js and Browser bindings for libstele system substrate and isomorphic C runtime contracts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "default": "./dist/client.js"
+    }
+  },
+  "files": [
+    "dist",
+    "prebuilds",
+    "include",
+    "mk",
+    "assets",
+    "*.pc",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "make -C .. npm-stage",
+    "build:native": "mkdir -p build/Release && gcc -O3 -fPIC -shared -I/usr/include/node -I../include -I/usr/include native/stele_napi.c -L../lib -Wl,-rpath,'$ORIGIN/../../../lib:$ORIGIN/../../lib:../lib' -L/usr/lib -lstele -o build/Release/stele_node.node",
+    "build:wasm": "make -C .. wasm",
+    "build": "npm run build:native && npm run build:wasm",
+    "test": "node --test tests/stele.test.mjs"
+  },
+  "keywords": [
+    "stele",
+    "stl",
+    "libstele",
+    "substrate",
+    "isomorphic",
+    "iso",
+    "system",
+    "napi",
+    "wasm"
+  ],
+  "author": "Paulo Quirino <quirinpa@gmail.com>",
+  "license": "BSD-2-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tty-pt/libstele.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/tty-pt/libstele/tree/main/npm#readme",
+  "bugs": {
+    "url": "https://github.com/tty-pt/libstele/issues"
+  }
+}

@@ -1,0 +1,11 @@
+prefix=/usr/local
+datadir=${prefix}/share/ttypt/mk
+mk_dir=${datadir}
+include_mk=${datadir}/include.mk
+portable_mk=${datadir}/portable.mk
+includedir=${datadir}/include
+
+Name: ttypt-mk
+Description: Portable Makefile helpers and WASI-isolated substrate headers (provided by libstele)
+Version: @VERSION@
+Cflags: -I${includedir}

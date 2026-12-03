@@ -1,0 +1,2 @@
+PROJECT_NAME           = "stele"
+@INCLUDE = mk/Doxyfile

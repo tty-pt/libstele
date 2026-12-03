@@ -1,0 +1,15 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+datadir=${prefix}/share/ttypt/mk
+mk_dir=${datadir}
+include_mk=${datadir}/include.mk
+portable_mk=${datadir}/portable.mk
+wasm_includedir=${datadir}/include
+
+Name: libstele
+Description: Cross-platform C systems substrate, portable build system & WebAssembly runtime
+Version: 1.10.0
+Libs: -L${libdir} -lstele
+Cflags: -I${includedir}

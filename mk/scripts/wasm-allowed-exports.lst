@@ -1,0 +1,85 @@
+# Standard WASI Reactor & Runtime
+_initialize
+__wasm_call_ctors
+memory
+__indirect_function_table
+malloc
+free
+calloc
+realloc
+
+# State Hydration & Callbacks
+wasm_init
+wasm_init_bin
+wasm_action
+wasm_fetch_callback
+wasm_get_runtime
+wasm_dump_tree
+wasm_get_tree_text
+wasm_get_src
+
+# Web HAL & Viewport Capabilities
+wasm_tick
+wasm_canvas_render
+wasm_ws_on_channel
+wasm_ws_on_message
+wasm_ws_on_open
+wasm_ws_on_close
+wasm_term_on_input
+
+# Stele (stl_) Substrate Kernel Lifecycle & Slot Operations
+stl_kernel_boot
+stl_kernel_mount
+stl_kernel_mount_bin
+stl_kernel_unmount
+stl_kernel_update
+stl_kernel_action
+stl_kernel_tick
+stl_kernel_has_tick
+stl_kernel_version
+stl_kernel_register_module
+stl_kernel_dispatch_event
+stele_kernel_boot
+stele_kernel_mount
+stele_kernel_mount_bin
+stele_kernel_unmount
+stele_kernel_update
+stele_kernel_action
+stele_kernel_tick
+stele_kernel_has_tick
+stele_kernel_version
+stele_kernel_register_module
+stele_kernel_dispatch_event
+stele_wasm_version
+
+# In-WASM Cross-Slot Event Bus
+stl_event_emit
+stl_event_on
+stl_event_off
+stl_on_event
+stele_event_emit
+stele_event_on
+stele_event_off
+stele_on_event
+
+# Client Optimistic Mutations
+stl_optimistic_update
+stl_optimistic_rollback
+stele_optimistic_update
+stele_optimistic_rollback
+
+# Stele Multiplatform Workqueue (stl_wq)
+stl_cpu_count
+stl_wq_create
+stl_wq_submit
+stl_wq_step
+stl_wq_wait
+stl_wq_drain
+stl_wq_destroy
+stl_wq_worker_entry
+
+# Stele Compute Worker Pool ABI (stl_job)
+stl_job_alloc
+stl_job_free
+stl_job_exec
+
