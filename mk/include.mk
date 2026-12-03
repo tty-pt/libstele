@@ -160,8 +160,21 @@ installed-dep-dlls-Windows := ${install-dep-dlls-Windows:%=${DESTDIR}${PREFIX}/b
 $(installed-dep-dlls-Windows): ${DESTDIR}${PREFIX}/bin
 	install -m 644 ${PREFIX}/bin/${@:${DESTDIR}${PREFIX}/bin/%=%} $@
 
+FORBIDDEN_INSTALL_BINS ?= test [ sh cp mv rm ln ls cat echo true false chmod chown install sed awk grep
+
+check-install-bin:
+	@for b in ${INSTALL_BIN} ""; do \
+		[ -z "$$b" ] && continue; \
+		for f in ${FORBIDDEN_INSTALL_BINS}; do \
+			if [ "$$b" = "$$f" ]; then \
+				echo "ERROR: refusing to install binary named '$$b' into ${DESTDIR}${PREFIX}/bin (shadows POSIX utility)" >&2; \
+				exit 1; \
+			fi; \
+		done; \
+	done
+
 installed-bin := $(INSTALL_BIN:%=$(DESTDIR)$(PREFIX)/bin/%${EXE})
-$(installed-bin): ${INSTALL_BIN:%=bin/%${EXE}} ${DESTDIR}${PREFIX}/bin
+$(installed-bin): check-install-bin ${INSTALL_BIN:%=bin/%${EXE}} ${DESTDIR}${PREFIX}/bin
 	install -m 755 ${@:$(DESTDIR)$(PREFIX)/%=%} $@
 
 install-info:
@@ -249,7 +262,7 @@ include ${MPATH}/service.mk
 INSTALL_EXTRA_TARGETS += ${_INSTALL_SVC_TGT}
 UNINSTALL_EXTRA_PATHS ?=
 
-install: ${install-dirs} ${installed-headers} ${installed-libs} ${installed-pc} ${installed-share} install-share-flat install-wasm-lib ${installed-bin} ${installed-lib-${SYS}} ${installed-dep-dlls-${SYS}} ${installed-man3} ${installed-man1} ${installed-extra} ${INSTALL_EXTRA_TARGETS}
+install: check-install-bin ${install-dirs} ${installed-headers} ${installed-libs} ${installed-pc} ${installed-share} install-share-flat install-wasm-lib ${installed-bin} ${installed-lib-${SYS}} ${installed-dep-dlls-${SYS}} ${installed-man3} ${installed-man1} ${installed-extra} ${INSTALL_EXTRA_TARGETS}
 	@$(MAKE) compress-man
 
 uninstall:
@@ -330,4 +343,4 @@ npm-test: npm-build
 		(cd npm && ${NPM_TEST_ENV} ${NPM} test); \
 	fi
 
-.PHONY: all static install-static clean-static test-suite clean-test-suite docs docs-bin compress-man clean clean-extra install install-share-flat install-wasm-lib uninstall wasm wasm-lib clean-wasm npm-build npm-test
+.PHONY: all static install-static clean-static test-suite clean-test-suite docs docs-bin compress-man clean clean-extra install check-install-bin install-share-flat install-wasm-lib uninstall wasm wasm-lib clean-wasm npm-build npm-test
