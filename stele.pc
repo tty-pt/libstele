@@ -10,6 +10,6 @@ wasm_includedir=${datadir}/include
 
 Name: libstele
 Description: Cross-platform C systems substrate, portable build system & WebAssembly runtime
-Version: 1.10.0
+Version: 1.10.1
 Libs: -L${libdir} -lstele
 Cflags: -I${includedir}

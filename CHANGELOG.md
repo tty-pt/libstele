@@ -1,3 +1,11 @@
+## [1.10.1] - 2026-12-04
+
+### Fixed
+- **Coreutils Shadowing Guard (`mk/include.mk`)**:
+  - Refused installing binaries that shadow POSIX core utilities (`a8bb651`).
+- **OpenBSD Make `.cx` Cycle & `/etc/rc.d` Preservation (`mk/cx.mk`, `mk/service.mk`)**:
+  - Added `.cx` rule cycle guard for OpenBSD `make(1)` and preserved existing `/etc/rc.d` scripts during service installation (`5031e59`).
+
 ## [1.10.0] - 2026-12-02
 
 ### Added
